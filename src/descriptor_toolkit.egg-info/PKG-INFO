@@ -1,0 +1,48 @@
+Metadata-Version: 2.4
+Name: descriptor-toolkit
+Version: 1.0.0
+Summary: Bitcoin output descriptor toolkit: BIP380 checksums and multisig descriptor builder. Offline, standard library only.
+Author: deyman12
+License: MIT
+Project-URL: Homepage, https://github.com/deyman12/descriptor-toolkit
+Keywords: bitcoin,descriptor,bip380,multisig,wallet
+Classifier: Development Status :: 5 - Production/Stable
+Classifier: Environment :: Console
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Topic :: Security :: Cryptography
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Dynamic: license-file
+
+# Descriptor Toolkit
+
+Bitcoin output descriptors without the footguns: BIP380 checksum creation/verification and a multisig descriptor builder (wsh, sh-wsh, Taproot multi_a).
+
+Standard library only. Offline. No dependencies.
+
+## Install
+
+```bash
+pip install git+https://github.com/deyman12/descriptor-toolkit.git
+```
+
+## Usage
+
+```bash
+descriptor-toolkit checksum "wpkh([d34db33f/84h/0h/0h]xpub.../0/*)"
+descriptor-toolkit verify "raw(deadbeef)#89f8spxm"
+descriptor-toolkit multisig 2 xpubA.../0/* xpubB.../0/* xpubC.../0/*
+descriptor-toolkit multisig 2 --wrapper sh-wsh xpubA.../0/* xpubB.../0/* xpubC.../0/*
+```
+
+## Notes
+
+- The checksum is BIP380 exactly: the spec vector `raw(deadbeef)#89f8spxm` verifies, and a single-character error is always detected.
+- Keys may carry origin info, e.g. `[d34db33f/48h/0h/0h/2h]xpub.../0/*`.
+- This tool builds and checks descriptor strings. It does not derive addresses or sign; import the result into your wallet software and verify the first address there before funding.
+
+## License
+
+MIT

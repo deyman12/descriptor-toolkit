@@ -1,0 +1,12 @@
+LICENSE
+README.md
+pyproject.toml
+src/descriptor_toolkit/__init__.py
+src/descriptor_toolkit/cli.py
+src/descriptor_toolkit/descriptors.py
+src/descriptor_toolkit.egg-info/PKG-INFO
+src/descriptor_toolkit.egg-info/SOURCES.txt
+src/descriptor_toolkit.egg-info/dependency_links.txt
+src/descriptor_toolkit.egg-info/entry_points.txt
+src/descriptor_toolkit.egg-info/top_level.txt
+tests/test_descriptor.py
